@@ -1,0 +1,369 @@
+/* ==========================================================
+   Tokens
+   ========================================================== */
+:root{
+  --paper:        #F7F3EA;
+  --paper-line:   #D9D2C0;
+  --ink:          #2B3A42;
+  --ink-soft:     #5B6B72;
+  --rule:         #C9C2B4;
+  --settled:      #3F6C51;   /* stamped-green for completed items */
+  --settled-soft: #E4ECE4;
+  --rust:         #B5533C;   /* delete / overdue accent */
+  --rust-soft:    #F3E3DE;
+  --focus:        #2B6CB0;
+
+  --display: "Fraunces", Georgia, serif;
+  --body:    "Inter", -apple-system, sans-serif;
+  --mono:    "IBM Plex Mono", monospace;
+
+  --radius: 3px;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 37px,
+      var(--paper-line) 38px
+    ),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  min-height: 100vh;
+  padding: 48px 20px 80px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}
+
+.page{
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ==========================================================
+   Masthead
+   ========================================================== */
+.masthead{
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+}
+
+.masthead-row{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.masthead-title{
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5vw, 2.7rem);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.masthead-date{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.masthead-sub{
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 4px 0 0;
+  font-size: 1rem;
+}
+
+/* ==========================================================
+   Entry card (add task)
+   ========================================================== */
+.entry-card{
+  background: #FCFAF4;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 0 rgba(43,58,66,0.04);
+}
+
+.entry-form{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.entry-number{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.entry-input{
+  flex: 1 1 220px;
+  min-width: 0;
+  border: none;
+  border-bottom: 1.5px dashed var(--rule);
+  background: transparent;
+  font-family: var(--body);
+  font-size: 1rem;
+  color: var(--ink);
+  padding: 6px 2px;
+}
+
+.entry-input::placeholder{ color: #A6A093; }
+
+.entry-input:focus{
+  outline: none;
+  border-bottom-color: var(--focus);
+}
+
+/* ==========================================================
+   Buttons
+   ========================================================== */
+.btn{
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  border: none;
+  border-radius: var(--radius);
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn:active{ transform: translateY(1px); }
+
+.btn-add{
+  background: var(--ink);
+  color: var(--paper);
+  text-transform: uppercase;
+}
+.btn-add:hover{ background: #1D2830; }
+
+.btn-ghost{
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+.btn-ghost:hover{
+  color: var(--rust);
+  border-color: var(--rust);
+}
+
+.btn-icon{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  padding: 4px 8px;
+  border-radius: var(--radius);
+}
+.btn-icon:hover{ background: var(--paper-line); color: var(--ink); }
+.btn-icon.danger:hover{ background: var(--rust-soft); color: var(--rust); }
+
+/* ==========================================================
+   Ledger table
+   ========================================================== */
+.ledger-head{
+  display: grid;
+  grid-template-columns: 84px 1fr 128px;
+  gap: 10px;
+  padding: 0 6px 8px;
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.ledger-body{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-row{
+  display: grid;
+  grid-template-columns: 84px 1fr 128px;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--paper-line);
+  animation: fileIn 0.22s ease;
+}
+
+@keyframes fileIn{
+  from{ opacity: 0; transform: translateY(-4px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.task-row.is-editing{
+  background: #FCFAF4;
+}
+
+/* --- Status / stamp checkbox --- */
+.stamp-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 30px;
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.stamp-btn:hover{ border-color: var(--ink); color: var(--ink); }
+
+.task-row.completed .stamp-btn{
+  border-color: var(--settled);
+  color: var(--settled);
+  background: var(--settled-soft);
+  transform: rotate(-4deg);
+  font-weight: 600;
+}
+
+/* --- Description --- */
+.task-desc{
+  min-width: 0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.task-row.completed .task-desc{
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--settled);
+  text-decoration-thickness: 1.5px;
+}
+
+.task-edit-input{
+  width: 100%;
+  font-family: var(--body);
+  font-size: 0.98rem;
+  color: var(--ink);
+  border: none;
+  border-bottom: 1.5px solid var(--focus);
+  background: transparent;
+  padding: 2px 0;
+}
+.task-edit-input:focus{ outline: none; }
+
+/* --- Actions --- */
+.task-actions{
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+/* ==========================================================
+   Empty state
+   ========================================================== */
+.empty-state{
+  display: none;
+  text-align: center;
+  padding: 48px 12px;
+  border: 1.5px dashed var(--rule);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.empty-state.visible{ display: block; }
+
+.empty-title{
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.15rem;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.empty-sub{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ==========================================================
+   Tally / footer
+   ========================================================== */
+.tally{
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================
+   Focus visibility (accessibility)
+   ========================================================== */
+button:focus-visible,
+input:focus-visible{
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 560px){
+  .ledger-head{ display: none; }
+
+  .task-row{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "desc"
+      "meta";
+    row-gap: 8px;
+  }
+
+  .stamp-btn{ width: 52px; }
+
+  .task-desc{ grid-area: desc; }
+
+  .task-actions{
+    grid-area: meta;
+    justify-content: space-between;
+  }
+
+  .entry-number{ display: none; }
+}
